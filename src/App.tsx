@@ -232,6 +232,15 @@ function Icon({ name }: { name: string }) {
     );
   }
 
+  if (name === "telegram") {
+    return (
+      <svg {...common}>
+        <path d="m22 2-7 20-4-9-9-4 20-7Z" />
+        <path d="M22 2 11 13" />
+      </svg>
+    );
+  }
+
   if (name === "sun") {
     return (
       <svg {...common}>
@@ -653,13 +662,16 @@ export default function App() {
               The ultimate platform for university students to share and access
               previous year exam papers and results. Built by students, for students.
             </p>
-            <a
-              className="instagram"
-              href="https://instagram.com/examdock"
-              aria-label="Instagram"
-            >
-              <Icon name="instagram" />
-            </a>
+            <div className="footer-socials" role="group" aria-label="Social channels">
+              <a className="footer-social" href="https://instagram.com/examdock">
+                <Icon name="instagram" />
+                <span>Instagram</span>
+              </a>
+              <a className="footer-social" href="https://t.me/examdockapp">
+                <Icon name="telegram" />
+                <span>Telegram</span>
+              </a>
+            </div>
           </div>
           <div>
             <h3>Quick Links</h3>
