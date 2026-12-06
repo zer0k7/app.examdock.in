@@ -1,0 +1,29 @@
+{
+  "version": "3.0.0",
+  "playUrl": "https://play.google.com/store/apps/details?id=com.examdock.app",
+  "shortUrl": "https://app.examdock.in/play",
+  "minAndroid": "7.0+",
+  "releaseDate": "2026-12-05",
+  "whatsNew": [
+    {
+      "group": "Design and preferences",
+      "title": "Redesigned screens and navigation",
+      "text": "Find your way around Home, Results, Study Vault, and Profile more easily."
+    },
+    {
+      "group": "Design and preferences",
+      "title": "Midnight and Obsidian themes",
+      "text": "Choose a dark theme, customize your accent color, and manage app lock and storage in Preferences."
+    },
+    {
+      "group": "Reading and study tools",
+      "title": "My Downloads and offline reading",
+      "text": "Find downloaded and recently opened papers and notes in one place. Jump between pages and read downloaded files offline."
+    },
+    {
+      "group": "Reading and study tools",
+      "title": "Uploads, feedback, and result alerts",
+      "text": "Follow guided uploads, request missing papers in the app, and get more reliable result alerts."
+    }
+  ]
+}

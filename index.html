@@ -1,57 +1,298 @@
-<!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
-
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-
-  <title>ExamDock 3.0.0 | Android App</title>
-  <meta name="description"
-    content="Get ExamDock 3.0.0 on Google Play. Explore redesigned screens, offline reading, study notes, and BGSBU results." />
-  <meta name="keywords"
-    content="ExamDock app, download ExamDock, exam papers offline, university app, BGSBU, android app" />
-  <meta name="author" content="ExamDock" />
-  <meta name="theme-color" content="#6366f1" />
-
-  <!-- Canonical -->
-  <link rel="canonical" href="https://app.examdock.in/" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://app.examdock.in/" />
-  <meta property="og:title" content="ExamDock 3.0.0 | Android App" />
-  <meta property="og:description"
-    content="ExamDock 3.0.0 brings redesigned navigation, offline reading, and new dark themes to Android." />
-  <meta property="og:image" content="https://app.examdock.in/og-image.png" />
-  <meta property="og:site_name" content="ExamDock" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://app.examdock.in/" />
-  <meta name="twitter:title" content="ExamDock 3.0.0 | Android App" />
-  <meta name="twitter:description"
-    content="ExamDock 3.0.0 brings redesigned navigation, offline reading, and new dark themes to Android." />
-  <meta name="twitter:image" content="https://app.examdock.in/og-image.png" />
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png" />
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
-    rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="ExamDock is the free, ad-free Android app for BGSBU past papers, notes, results, and offline study.">
+  <title>ExamDock for Android | BGSBU Papers, Notes &amp; Results</title>
+  <link rel="canonical" href="https://app.examdock.in/">
+  <link rel="icon" href="./favicon.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://app.examdock.in/">
+  <meta property="og:site_name" content="ExamDock">
+  <meta property="og:title" content="ExamDock for Android">
+  <meta property="og:description" content="Past papers, notes, and BGSBU results. Free on Google Play.">
+  <meta property="og:image" content="https://app.examdock.in/favicon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ExamDock for Android">
+  <meta name="twitter:description" content="Past papers, notes, and BGSBU results. Free on Google Play.">
+  <meta name="twitter:image" content="https://app.examdock.in/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap">
+  <style>
+    html { background: #f8f6f0; color: #1b1825; }
+    html[data-theme="dark"] { background: #0d0c12; color: #f5f1ff; }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme]) { background: #0d0c12; color: #f5f1ff; }
+    }
+    body { margin: 0; font-family: Ubuntu, system-ui, sans-serif; }
+    *, *::before, *::after { box-sizing: border-box; }
+  </style>
+  <script>
+    try {
+      var preference = localStorage.getItem("examdock-theme");
+      if (preference === "light" || preference === "dark") {
+        document.documentElement.dataset.theme = preference;
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <script id="app-schema" type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "ExamDock",
+      "url": "https://app.examdock.in/",
+      "description": "Past papers, study notes, and BGSBU results for Android.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Android 7.0+",
+      "softwareVersion": "3.0.0",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.examdock.app",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+    }
+  </script>
+  <script src="./script.js" defer></script>
 </head>
-
 <body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
-</body>
+  <a class="skip" href="#main">Skip to content</a>
 
+  <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M5 3.5v17L20 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <path d="M8 16H5V4h11v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <rect x="8" y="8" width="11" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    </symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24">
+      <path d="m3 8 9-5 9 5-9 5Zm0 4 9 5 9-5M3 16l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="m15 15 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24">
+      <path d="M9 19a3 3 0 0 0 6 0M5 16h14l-2-3V9a5 5 0 0 0-10 0v4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <div id="top" class="scroll-marker" aria-hidden="true"></div>
+  <header class="site-header shell">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>ExamDock</a>
+      <div class="nav-sections">
+        <a href="#release">What’s new</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install guide</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-play" data-play href="https://play.google.com/store/apps/details?id=com.examdock.app">Google Play</a>
+        <button type="button" class="icon-button" id="theme-toggle" aria-label="Dark theme" aria-pressed="false" hidden>
+          <svg aria-hidden="true"><use href="#i-theme"></use></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow release-stamp"><span aria-hidden="true"></span> Android release <span data-version>v3.0.0</span></p>
+        <h1 id="hero-title">ExamDock <span data-version>v3.0.0</span><span class="hero-accent">Redesigned for Android</span></h1>
+        <p class="hero-description">Browse past papers and notes, check BGSBU results, and keep downloads ready for offline study.</p>
+        <div class="actions">
+          <a class="button primary magnetic" data-play href="https://play.google.com/store/apps/details?id=com.examdock.app">
+            <svg aria-hidden="true"><use href="#i-play"></use></svg> Get it on Google Play
+          </a>
+          <button class="button secondary" type="button" id="share" hidden>Share App</button>
+          <a class="text-action" href="#install">Installation Guide <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </div>
+      </div>
+
+      <figure class="hero-visual" aria-label="Illustration of the ExamDock study library on Android">
+        <div class="device-ruler" aria-hidden="true"><span>EXAMDOCK / ANDROID</span><span data-version>v3.0.0</span></div>
+        <div class="device-stage" aria-hidden="true">
+          <div class="device-angle">
+            <div class="device">
+              <div class="device-camera"></div>
+              <div class="device-brand"><span class="mark"></span>ExamDock</div>
+              <div class="device-label">BGSBU STUDY LIBRARY</div>
+              <div class="device-title">Find exam papers.</div>
+              <div class="device-search"><svg><use href="#i-search"></use></svg> Search subjects</div>
+              <div class="device-tabs"><span>Papers</span><span>Notes</span><span>Results</span></div>
+              <div class="device-paper"><span>Computer Fundamentals</span><small>Past paper</small><svg><use href="#i-download"></use></svg></div>
+              <div class="device-paper"><span>Engineering Mathematics</span><small>Study notes</small><svg><use href="#i-download"></use></svg></div>
+              <div class="device-home"></div>
+            </div>
+          </div>
+          <div class="device-tag"><svg><use href="#i-download"></use></svg><span>My Downloads<small>Available offline</small></span></div>
+        </div>
+        <figcaption>App preview illustration</figcaption>
+      </figure>
+    </section>
+
+    <div class="ticker" aria-label="Past papers, study notes, BGSBU results, offline reading, free and ad-free">
+      <div class="ticker-track" aria-hidden="true">
+        <div class="ticker-group"><span>Past papers</span><span>Study notes</span><span>BGSBU results</span><span>Offline reading</span><span>Free and ad-free</span></div>
+        <div class="ticker-group"><span>Past papers</span><span>Study notes</span><span>BGSBU results</span><span>Offline reading</span><span>Free and ad-free</span></div>
+      </div>
+    </div>
+
+    <section id="release" class="section shell deferred" aria-labelledby="release-title">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">What’s new <span data-version>v3.0.0</span></p>
+        <h2 id="release-title">A redesigned app for studying.</h2>
+        <p>Explore updated screens, offline reading, and two new dark themes.</p>
+      </div>
+      <div class="release-grid" id="release-items" data-reveal>
+        <article class="release-panel">
+          <h3>Design and preferences</h3>
+          <div class="release-entry"><h4>Redesigned screens and navigation</h4><p>Find your way around Home, Results, Study Vault, and Profile more easily.</p></div>
+          <div class="release-entry"><h4>Midnight and Obsidian themes</h4><p>Choose a dark theme, customize your accent color, and manage app lock and storage in Preferences.</p></div>
+        </article>
+        <article class="release-panel">
+          <h3>Reading and study tools</h3>
+          <div class="release-entry"><h4>My Downloads and offline reading</h4><p>Find downloaded and recently opened papers and notes in one place. Jump between pages and read downloaded files offline.</p></div>
+          <div class="release-entry"><h4>Uploads, feedback, and result alerts</h4><p>Follow guided uploads, request missing papers in the app, and get more reliable result alerts.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="features" class="section shell deferred" aria-labelledby="feature-title">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Why use the app</p>
+        <h2 id="feature-title">Your study materials, in one place.</h2>
+      </div>
+      <div class="bento" data-reveal>
+        <article class="feature offline" data-spotlight>
+          <svg aria-hidden="true"><use href="#i-download"></use></svg>
+          <h3>Offline Access</h3>
+          <p>Download papers and notes before you go offline. Open them later from My Downloads.</p>
+          <div class="feature-detail" aria-hidden="true"><span>My Downloads</span><span>Available offline</span></div>
+        </article>
+        <article class="feature feed" data-spotlight>
+          <svg aria-hidden="true"><use href="#i-stack"></use></svg>
+          <h3>Infinite Scroll &amp; Snappy Speed</h3>
+          <p>Keep browsing the paper feed without switching pages.</p>
+        </article>
+        <article class="feature search" data-spotlight>
+          <svg aria-hidden="true"><use href="#i-search"></use></svg>
+          <h3>Fast On-Demand Search</h3>
+          <p>Narrow the archive by program, department, branch, semester, or year.</p>
+        </article>
+        <article class="feature alerts" data-spotlight>
+          <svg aria-hidden="true"><use href="#i-bell"></use></svg>
+          <h3>Results &amp; Paper Alerts</h3>
+          <p>Get notified when new papers, study notes, or university results become available.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="download" class="section download-section deferred" aria-labelledby="download-title">
+      <div class="shell download-layout">
+        <div class="section-heading" data-reveal>
+          <p class="eyebrow">Official download</p>
+          <h2 id="download-title">Install ExamDock on Android.</h2>
+          <p>Get <span data-version>v3.0.0</span> exclusively on Google Play. Existing users can update from the same listing.</p>
+          <dl class="specs">
+            <div><dt>Requires</dt><dd>Android <span data-android>7.0+</span></dd></div>
+            <div><dt>Price</dt><dd>Free, no ads</dd></div>
+          </dl>
+        </div>
+        <div class="download-card" data-reveal>
+          <a class="button primary" data-play href="https://play.google.com/store/apps/details?id=com.examdock.app">
+            <svg aria-hidden="true"><use href="#i-play"></use></svg> Install from Google Play
+          </a>
+          <p>Share with your classmates</p>
+          <div class="copy-field">
+            <a data-short href="https://app.examdock.in/play">app.examdock.in/play</a>
+            <button class="button secondary copy-button" type="button" id="copy" hidden>
+              <svg aria-hidden="true"><use href="#i-copy"></use></svg> <span>Copy link</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section shell deferred" aria-labelledby="install-title">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Installation guide</p>
+        <h2 id="install-title">Install in three steps.</h2>
+      </div>
+      <ol class="steps" data-reveal>
+        <li><span class="step-number" aria-hidden="true">01</span><div><h3>Open on Google Play</h3><p><a data-play href="https://play.google.com/store/apps/details?id=com.examdock.app">Open the listing</a> or search for ExamDock in Google Play.</p></div></li>
+        <li><span class="step-number" aria-hidden="true">02</span><div><h3>Install or update</h3><p>Choose Install, or tap Update if ExamDock is already on your device.</p></div></li>
+        <li><span class="step-number" aria-hidden="true">03</span><div><h3>Open and study offline</h3><p>Browse past papers and notes, check BGSBU results, or download a paper for later.</p></div></li>
+      </ol>
+    </section>
+
+    <section id="faq" class="section shell faq-layout deferred" aria-labelledby="faq-title">
+      <div class="section-heading" data-reveal><p class="eyebrow">FAQ</p><h2 id="faq-title">Common questions.</h2></div>
+      <div class="faq-list" data-reveal>
+        <details name="exam-faq" open><summary>Where can I download the ExamDock app?</summary><div class="faq-answer"><p>ExamDock for Android is available exclusively on <a data-play href="https://play.google.com/store/apps/details?id=com.examdock.app">Google Play</a>.</p></div></details>
+        <details name="exam-faq"><summary>Is ExamDock completely free?</summary><div class="faq-answer"><p>Yes. Past papers, notes, and results are free to access. The app has no ads, in-app purchases, or paywalls.</p></div></details>
+        <details name="exam-faq"><summary>Does the app work offline?</summary><div class="faq-answer"><p>Yes. Download papers or notes first, then open them from My Downloads without an internet connection.</p></div></details>
+        <details name="exam-faq"><summary>How do I share the app with friends or classmates?</summary><div class="faq-answer"><p>Share <a data-short href="https://app.examdock.in/play">app.examdock.in/play</a>, or use Copy link in the download section. The short link opens the Google Play listing.</p></div></details>
+        <details name="exam-faq"><summary>Is login required to use the app?</summary><div class="faq-answer"><p>You can browse, search, download papers, and check results without signing in. Sign in to upload papers or save bookmarks to your account.</p></div></details>
+      </div>
+    </section>
+
+    <section class="section shell final-section deferred" aria-labelledby="final-title">
+      <div class="final-cta" data-reveal>
+        <div>
+          <p class="eyebrow">ExamDock <span data-version>v3.0.0</span></p>
+          <h2 id="final-title">Get ExamDock for Android.</h2>
+          <p>Past papers, study notes, and BGSBU results on your phone.</p>
+        </div>
+        <div class="actions">
+          <a class="button primary" data-play href="https://play.google.com/store/apps/details?id=com.examdock.app"><svg aria-hidden="true"><use href="#i-play"></use></svg> Google Play</a>
+          <button type="button" class="button secondary" data-share hidden>Share App</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="https://examdock.in/"><span class="mark" aria-hidden="true"></span>ExamDock</a>
+        <p>Past papers and results for BGSBU students. Built by students, for students.</p>
+        <div class="socials">
+          <a href="https://instagram.com/examdock">Instagram <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          <a href="https://t.me/examdockapp">Telegram <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </div>
+      </div>
+      <nav aria-label="Quick links">
+        <h2 class="eyebrow">Quick links</h2>
+        <a href="https://examdock.in/">ExamDock Portal</a>
+        <a data-play href="https://play.google.com/store/apps/details?id=com.examdock.app">Google Play Store</a>
+        <a href="#release">What’s New (<span data-version>v3.0.0</span>)</a>
+        <a href="#features">Features</a>
+        <a href="#download">Download Options</a>
+        <a href="#install">Installation Guide</a>
+      </nav>
+      <nav aria-label="Legal and support">
+        <h2 class="eyebrow">Legal &amp; support</h2>
+        <a href="https://examdock.in/privacy">Privacy Policy</a>
+        <a href="https://examdock.in/terms">Terms of Service</a>
+        <a href="mailto:support@examdock.in">Support</a>
+      </nav>
+    </div>
+    <p class="copyright">Copyright 2026 ExamDock. All rights reserved.</p>
+  </footer>
+  <div class="sr-only" id="status" role="status" aria-live="polite"></div>
+</body>
 </html>
