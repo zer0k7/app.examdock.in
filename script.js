@@ -136,6 +136,19 @@
   copyButton.hidden = false;
   copyButton.addEventListener("click", copyLink);
 
+  const screenPicker = select(".preview-switch");
+  const screenButtons = all("[data-screen]");
+  screenPicker.hidden = false;
+  for (const button of screenButtons) {
+    button.addEventListener("click", () => {
+      for (const option of screenButtons) {
+        const active = button === option;
+        option.setAttribute("aria-pressed", String(active));
+        document.getElementById(option.getAttribute("aria-controls")).hidden = !active;
+      }
+    });
+  }
+
   function observePage() {
     if (!("IntersectionObserver" in window)) return;
     const top = select("#top");
